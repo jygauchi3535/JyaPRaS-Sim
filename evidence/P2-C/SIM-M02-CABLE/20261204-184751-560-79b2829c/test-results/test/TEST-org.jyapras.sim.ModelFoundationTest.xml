@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.jyapras.sim.ModelFoundationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-04T09:48:02.391Z" hostname="G-SERV-SUS" time="0.024">
+  <properties/>
+  <testcase name="analyticalAndInvalidInputs()" classname="org.jyapras.sim.ModelFoundationTest" time="0.023"/>
+  <system-out><![CDATA[Figure 5 analytical fixture: A=7.448 Wh, B=10.000 Wh
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
