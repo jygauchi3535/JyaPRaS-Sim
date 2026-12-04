@@ -1,0 +1,10 @@
+/.gradle/
+/build/
+/temp/*
+/staging/*
+/backups/*
+/logs/*
+/results/raw/*
+/evidence/P1-C/*
+/releases/*
+!**/.gitkeep

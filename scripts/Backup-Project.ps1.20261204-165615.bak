@@ -1,0 +1,9 @@
+. "$PSScriptRoot/Common.ps1"
+$id = New-RunId
+$dest = Join-Path $ProjectRoot "backups/$id"
+New-Item -ItemType Directory -Path $dest | Out-Null
+# Back up all top-level entries except recursive backups and disposable caches.
+$excluded = @('backups','temp','staging','build','.gradle')
+Get-ChildItem -LiteralPath $ProjectRoot -Force | Where-Object { $_.Name -notin $excluded } | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $dest -Recurse -Force }
+Get-ChildItem -LiteralPath $dest -File -Recurse -Force | ForEach-Object { [pscustomobject]@{path=$_.FullName.Substring($dest.Length+1);sha256=(Get-FileHash -LiteralPath $_.FullName).Hash} } | Export-Csv -LiteralPath (Join-Path $dest 'BACKUP-FINGERPRINTS.csv') -NoTypeInformation -Encoding UTF8
+Write-Output "Backup: $dest"

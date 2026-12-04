@@ -1,0 +1,10 @@
+id,status,objective
+E01,NOT_EXECUTED,Feasibility oracle
+E02,NOT_EXECUTED,Competing requests
+E03,NOT_EXECUTED,Loss versus capacity
+E04,NOT_EXECUTED,Switch conflict
+E05,NOT_EXECUTED,Duplicate requests
+E06,NOT_EXECUTED,Topology and load scaling
+E07,NOT_EXECUTED,Epoch change
+E08,NOT_EXECUTED,Nominal PFP
+E09,NOT_EXECUTED,Routed PFP
