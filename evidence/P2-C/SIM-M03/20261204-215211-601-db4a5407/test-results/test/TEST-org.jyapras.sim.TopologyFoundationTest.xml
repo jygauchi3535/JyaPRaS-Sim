@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.jyapras.sim.TopologyFoundationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-04T12:52:22.845Z" hostname="G-SERV-SUS" time="0.043">
+  <properties/>
+  <testcase name="topology()" classname="org.jyapras.sim.TopologyFoundationTest" time="0.041"/>
+  <system-out><![CDATA[Figure 5 topology: A=7.448 Wh, B=10.000 Wh
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
