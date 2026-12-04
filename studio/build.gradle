@@ -1,0 +1,29 @@
+plugins { id 'java' }
+group = 'org.jyapras'
+version = '0.0.3-SNAPSHOT'
+repositories { mavenCentral() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(26) } }
+sourceSets.main.java.srcDir '../src/main/java'
+// Explicit native classifiers and pinned JavaFX version. Windows x64 baseline.
+configurations { javafxModules }
+def fxVersion = '26.0.2'
+def os = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+def arch = System.getProperty('os.arch').toLowerCase(Locale.ROOT)
+if (!(os.contains('win') && arch in ['amd64','x86_64'])) throw new GradleException('This Studio release targets Windows x64')
+dependencies {
+    ['base','graphics','controls'].each { m ->
+        javafxModules("org.openjfx:javafx-${m}:${fxVersion}:win") { transitive = false }
+    }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgumentProviders.add({ ['--module-path', configurations.javafxModules.asPath, '--add-modules', 'javafx.controls'] } as org.gradle.process.CommandLineArgumentProvider)
+    inputs.files(configurations.javafxModules)
+}
+tasks.register('runStudio', JavaExec) {
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.jyapras.studio.Studio'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(26) }
+    jvmArgumentProviders.add({ ['--module-path', configurations.javafxModules.asPath, '--add-modules', 'javafx.controls'] } as org.gradle.process.CommandLineArgumentProvider)
+}
