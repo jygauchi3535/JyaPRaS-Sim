@@ -1,0 +1,8 @@
+JavaFX compilation failed
+î≠ê∂èÍèä E:\projects\research\dev\JyaPRaS-Sim\scripts\Test-Studio-TriWorkspace.ps1:26 ï∂éö:33
++         if($LASTEXITCODE -ne 0){throw 'JavaFX compilation failed'}
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (JavaFX compilation failed:String) [], RuntimeException
+    + FullyQualifiedErrorId : JavaFX compilation failed
+ 
+
