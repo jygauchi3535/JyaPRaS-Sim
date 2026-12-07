@@ -1,6 +1,6 @@
 plugins { id 'java' }
 group = 'org.jyapras'
-version = '0.0.8'
+version = '0.0.9'
 repositories { mavenCentral() }
 java { toolchain { languageVersion = JavaLanguageVersion.of(26) } }
 sourceSets.main.java.srcDir '../src/main/java'
@@ -21,6 +21,7 @@ tasks.withType(JavaCompile).configureEach {
     inputs.files(configurations.javafxModules)
 }
 tasks.register('runStudio', JavaExec) {
+    jvmArgs '--enable-native-access=javafx.graphics'
     dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.jyapras.studio.Studio'
