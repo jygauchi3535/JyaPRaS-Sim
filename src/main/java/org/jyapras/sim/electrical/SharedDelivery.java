@@ -23,6 +23,12 @@ public final class SharedDelivery {
   }
   return new Plan(decisions,current.readings(),current.sources(),current.supplied(),current.delivered(),current.loss());
  }
+ /** Replay explicit unsplit routes with topology, switches and aggregate electrical checks. */
+ public static Plan replay(Network n,List<Request> requests,List<Grant> grants,Map<String,ConcurrentDelivery.Pair> pairs){
+  n.validate();SwitchControl.validate(n,pairs);var byId=new HashMap<String,Request>();for(var r:requests)if(byId.put(r.id(),r)!=null)throw new IllegalArgumentException("Duplicate request");var chosen=new HashMap<String,Grant>();var loads=new HashSet<String>();
+  for(var g:grants){var r=g.request();if(!r.equals(byId.get(r.id()))||chosen.put(r.id(),g)!=null||!loads.add(r.load()))throw new IllegalArgumentException("Invalid request assignment");var src=n.device(g.source());var dst=n.device(r.load());if(!source(src.type())||!src.enabled()||!dst.enabled()||source(dst.type())||transit(dst.type())||(!r.source().isEmpty()&&!r.source().equals(g.source())))throw new IllegalArgumentException("Invalid endpoints");String here=src.id();var visited=new HashSet<String>();visited.add(here);for(String id:g.path()){var c=n.cables().get(id);if(c==null||!c.from().equals(here)||!SwitchControl.permitted(n,c,pairs)||!n.device(c.to()).enabled()||!visited.add(c.to()))throw new IllegalArgumentException("Invalid path");here=c.to();}if(g.path().isEmpty()||!here.equals(r.load()))throw new IllegalArgumentException("Wrong destination");}
+  var e=evaluate(n,grants);var decisions=requests.stream().map(r->new Decision(r,chosen.get(r.id()),chosen.containsKey(r.id())?"Granted":"Not selected")).toList();return new Plan(decisions,e.readings(),e.sources(),e.supplied(),e.delivered(),e.loss());
+ }
  private static boolean search(Network allowed,Network original,String src,String here,Request r,Set<String> visited,List<String> path,List<Grant> accepted,List<Grant> found,int[] steps,String[] reason){
   if(++steps[0]>LIMIT||path.size()>64||!allowed.device(here).enabled()||!visited.add(here))return false;
   try{if(here.equals(r.load())){var g=new Grant(r,src,path);var trial=new ArrayList<>(accepted);trial.add(g);try{evaluate(original,trial);found.add(g);return true;}catch(IllegalArgumentException e){reason[0]=e.getMessage();return false;}}
