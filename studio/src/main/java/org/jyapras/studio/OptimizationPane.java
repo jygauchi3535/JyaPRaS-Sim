@@ -1,0 +1,26 @@
+package org.jyapras.studio;
+import javafx.concurrent.Task;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.stage.*;
+import java.nio.file.*;
+import java.util.*;
+import org.jyapras.sim.topology.OptimizationRunner;
+final class OptimizationPane extends VBox {
+ private final Label status=new Label("Built-in research workloads; active canvas is not modified.");
+ private final TextArea results=new TextArea();
+ private final Button greedy=new Button("Greedy"),milp=new Button("MILP"),gp=new Button("GP"),hybrid=new Button("Hybrid"),compare=new Button("Compare"),random=new Button("Randomized"),export=new Button("Export CSV");
+ private Path latest;
+ OptimizationPane(Window owner){super(5);setPadding(new javafx.geometry.Insets(5));results.setEditable(false);results.setPrefRowCount(5);results.setStyle("-fx-font-family: monospace;");
+  hybrid.setDisable(true);hybrid.setTooltip(new Tooltip("Joint solver not implemented"));export.setDisable(true);
+  greedy.setOnAction(e->run("greedy"));milp.setOnAction(e->run("milp"));gp.setOnAction(e->run("gp"));compare.setOnAction(e->run("compare"));random.setOnAction(e->run("random"));
+  export.setOnAction(e->{if(latest==null)return;var chooser=new FileChooser();chooser.setInitialFileName("optimization-summary.csv");chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("CSV","*.csv"));var f=chooser.showSaveDialog(owner);if(f!=null)try{if(Files.exists(f.toPath())){var a=new Alert(Alert.AlertType.CONFIRMATION,"Replace existing CSV?",ButtonType.OK,ButtonType.CANCEL);a.initOwner(owner);if(a.showAndWait().orElse(ButtonType.CANCEL)!=ButtonType.OK)return;}Files.copy(latest,f.toPath(),StandardCopyOption.REPLACE_EXISTING);status.setText("Exported: "+f);}catch(Exception x){status.setText(x.toString());}});
+  getChildren().addAll(new ToolBar(greedy,milp,gp,hybrid,compare,random,export),status,results);
+ }
+ private void run(String mode){latest=null;export.setDisable(true);var buttons=List.of(greedy,milp,gp,compare,random);buttons.forEach(b->b.setDisable(true));status.setText("Running "+mode+" research suite...");results.clear();
+  Task<Path> task=new Task<>(){protected Path call() throws Exception {return OptimizationRunner.run(Path.of(System.getProperty("jyapras.projectRoot")),mode);}};
+  task.setOnSucceeded(e->{buttons.forEach(b->b.setDisable(false));try{latest=task.getValue();results.setText(Files.readString(latest));status.setText("Verified evidence: "+latest.getParent());export.setDisable(false);}catch(Exception x){status.setText(x.toString());}});
+  task.setOnFailed(e->{buttons.forEach(b->b.setDisable(false));status.setText("Failed: "+task.getException());});
+  Thread worker=new Thread(task,"jyapras-optimization");worker.setDaemon(true);worker.start();
+ }
+}

@@ -1,6 +1,6 @@
 plugins { id 'java' }
 group = 'org.jyapras'
-version = '0.0.3-SNAPSHOT'
+version = '0.0.6.1'
 repositories { mavenCentral() }
 java { toolchain { languageVersion = JavaLanguageVersion.of(26) } }
 sourceSets.main.java.srcDir '../src/main/java'
@@ -24,6 +24,7 @@ tasks.register('runStudio', JavaExec) {
     dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.jyapras.studio.Studio'
+    systemProperty 'jyapras.projectRoot', projectDir.parentFile.absolutePath
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(26) }
     jvmArgumentProviders.add({ ['--module-path', configurations.javafxModules.asPath, '--add-modules', 'javafx.controls'] } as org.gradle.process.CommandLineArgumentProvider)
 }

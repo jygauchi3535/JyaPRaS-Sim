@@ -3,10 +3,15 @@ $ErrorActionPreference = 'Stop'
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 function New-RunId { (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + ([guid]::NewGuid().ToString('N').Substring(0,8)) }
 function Get-ProjectFiles {
-    $excluded = @('temp','staging','backups','logs','build','.gradle','.git','results','evidence','releases')
-    Get-ChildItem -LiteralPath $ProjectRoot -Force | Where-Object { $_.Name -notin $excluded } | ForEach-Object {
-        if ($_.PSIsContainer) { Get-ChildItem -LiteralPath $_.FullName -File -Recurse -Force } else { $_ }
+    $excluded = @('temp','staging','backups','logs','build','.gradle','.git','results','evidence','releases','__pycache__','.venv','venv')
+    function Visit-SourceDirectory([string]$Directory) {
+        Get-ChildItem -LiteralPath $Directory -Force | ForEach-Object {
+            if ($_.Name -notin $excluded -and $_.Name -notlike '*.lock' -and -not ($_.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                if ($_.PSIsContainer) { Visit-SourceDirectory $_.FullName } else { $_ }
+            }
+        }
     }
+    Visit-SourceDirectory $ProjectRoot
 }
 function Write-Fingerprints([string]$Destination) {
     $rows = @(Get-ProjectFiles | Sort-Object FullName | ForEach-Object {
