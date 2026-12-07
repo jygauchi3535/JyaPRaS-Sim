@@ -22,6 +22,7 @@ public final class Studio extends Application {
     private Design design=Design.empty();
     private boolean physical=false;
     private final TabPane workspaces=new TabPane();
+    private final BorderPane root=new BorderPane();
     private final BorderPane physicalHost=new BorderPane(), graphHost=new BorderPane();
     private Tab physicalTab,graphTab,cableTab;
     private ElectricalStudio electrical;
@@ -70,8 +71,8 @@ public final class Studio extends Application {
     private final Group canvasGroup=new Group(canvas);
     public static void main(String[] args){launch(args);}
     @Override public void start(Stage window){
-        stage=window;stage.setTitle("JyaPRaS Studio v0.0.6.3 | Synchronized workspaces");
-        var root=new BorderPane();root.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 13px; -fx-background-color: #eaf0f6;");
+        stage=window;stage.setTitle("JyaPRaS Studio v0.0.6.4 | Synchronized workspaces");
+        root.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 13px; -fx-background-color: #eaf0f6;");
         var heading=new Label("JyaPRaS Studio  /  Programmable Energy Infrastructure");heading.setStyle("-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: white;");
         modeLabel.setStyle("-fx-text-fill:white;-fx-font-weight:bold;");var spacer=new Region();HBox.setHgrow(spacer,Priority.ALWAYS);var banner=new HBox(12,heading,spacer,modeLabel);banner.setPadding(new Insets(12));banner.setStyle("-fx-background-color: #17334b;");
         var menus=new MenuBar(menu("File",item("New infrastructure",()->replace(Design.empty())),item("Open",this::open),item("Save",this::save),item("Export analysis",this::exportReport)),menu("Workspace",item("Abstract Graph",()->workspaces.getSelectionModel().select(graphTab)),item("Physical Infrastructure",()->workspaces.getSelectionModel().select(physicalTab)),item("Cable-aware Infrastructure (electrical)",()->workspaces.getSelectionModel().select(cableTab))),menu("Design",item("Select / move",this::selectMode),item("Connect",this::connectMode),item("Delete selection",this::delete),item("Configure selected device",()->{if(selectedDevice!=null)configure(selectedDevice);})),menu("Scenarios",item("Direct delivery",()->loadScenario("direct")),item("Residential",()->loadScenario("home")),item("Campus",()->loadScenario("campus")),item("Industrial",()->loadScenario("industrial")),item("Alternative routing",()->loadScenario("alternative"))),menu("Simulation",item("Validate topology",this::validateDesign),item("Analyze request",this::analyze),item("Start power preview",this::startPower),item("Step slot",this::step),item("Pause",this::pause),item("Reset preview",()->{resetPreview();renderGraph();})),menu("View",item("Toggle live cable dragging",()->{liveCables=!liveCables;message("Live cable dragging: "+liveCables);}),item("Toggle snap to grid",()->{snapGrid=!snapGrid;message("Snap to grid: "+snapGrid);}),item("Zoom in",()->zoom(1.15)),item("Zoom out",()->zoom(1/1.15))),menu("Help",item("Quick start",()->new Alert(Alert.AlertType.INFORMATION,"Choose a device category, select a device, click the canvas. Connect source to router to load. Choose a request and Start power preview. All appliances are static DC service abstractions; only one request runs at a time.").showAndWait())));
@@ -88,7 +89,7 @@ public final class Studio extends Application {
         log.setEditable(false);log.setPrefRowCount(6);log.setStyle("-fx-font-family: monospace;");
         dashboard.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #17334b;");supplySeries.setName("Source output W");demandSeries.setName("Delivered W");lossSeries.setName("Loss W");monitor.getData().addAll(supplySeries,demandSeries,lossSeries);var views=new TabPane(tab("Energy monitor",new VBox(4,meter,dashboard,monitor)),tab("Events",log),tab("Guide",new VBox(guide,new Label("Select a source and load, then start a single-request preview. No reservations or physical execution."))));views.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);views.setPrefHeight(220);var bottom=new VBox(5,views,status);bottom.setPadding(new Insets(6));var vertical=new SplitPane(split,bottom);vertical.setOrientation(Orientation.VERTICAL);vertical.setDividerPositions(.73);root.setCenter(vertical);
         physicalTab=tab("Physical Infrastructure",physicalHost);graphTab=tab("Abstract Graph",graphHost);
-        electrical=new ElectricalStudio(stage,this::importElectricalGraph);
+        electrical=new ElectricalStudio(stage,this::importElectricalGraph,this::open);
         cableTab=tab("Cable-Aware Infrastructure",electrical.view());
         workspaces.getTabs().addAll(physicalTab,graphTab,cableTab);
         workspaces.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
@@ -101,7 +102,7 @@ public final class Studio extends Application {
             setMode(b==physicalTab);
         });
         physicalHost.setCenter(root);setMode(true);syncedDesign=design;
-        var title=new Label("JyaPRaS Studio | v0.0.6.3");title.setStyle("-fx-background-color:#17334b;-fx-text-fill:white;-fx-font-weight:bold;-fx-padding:8;");title.setMaxWidth(Double.MAX_VALUE);var shell=new VBox(title,workspaces);VBox.setVgrow(workspaces,Priority.ALWAYS);stage.setScene(new Scene(shell,1350,850));stage.setMinWidth(950);stage.setMinHeight(650);stage.setOnCloseRequest(e->{if(!confirmDiscard()||!electrical.discard())e.consume();});refreshChoices();render();for(var f:List.of(energy,power,slots,hours,k))f.textProperty().addListener((o,a,b)->invalidateRequest());source.valueProperty().addListener((o,a,b)->invalidateRequest());load.valueProperty().addListener((o,a,b)->invalidateRequest());stage.show();message("Ready. Workspace changes synchronize on tab transitions; electrical completion requires confirmation.");
+        var title=new Label("JyaPRaS Studio | v0.0.6.4");title.setStyle("-fx-background-color:#17334b;-fx-text-fill:white;-fx-font-weight:bold;-fx-padding:8;");title.setMaxWidth(Double.MAX_VALUE);var shell=new VBox(title,workspaces);VBox.setVgrow(workspaces,Priority.ALWAYS);stage.setScene(new Scene(shell,1350,850));stage.setMinWidth(950);stage.setMinHeight(650);stage.setOnCloseRequest(e->{if(!confirmDiscard()||!electrical.discard())e.consume();});refreshChoices();render();for(var f:List.of(energy,power,slots,hours,k))f.textProperty().addListener((o,a,b)->invalidateRequest());source.valueProperty().addListener((o,a,b)->invalidateRequest());load.valueProperty().addListener((o,a,b)->invalidateRequest());stage.show();message("Ready. Workspace changes synchronize on tab transitions; electrical completion requires confirmation.");
     }
     private void importElectricalGraph(Design d){
         if(!confirmDiscard())return;
@@ -129,7 +130,18 @@ public final class Studio extends Application {
     private void replace(Design d){if(!confirmDiscard())return;design=d;file=null;dirty=false;clearSelection();refreshChoices();render();}
     private void clearSelection(){resetPreview();selectedDevice=null;selectedLink=null;connectFrom=null;connecting=false;placement=null;template=null;selectedPath.clear();log.clear();}
     private FileChooser chooser(){var fc=new FileChooser();fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("JyaPRaS design (*.jyp)","*.jyp"));return fc;}
-    private void open(){if(!confirmDiscard())return;var f=chooser().showOpenDialog(stage);if(f==null)return;try{var d=Design.open(f.toPath());design=d;file=f.toPath();dirty=false;clearSelection();refreshChoices();render();message("Opened "+file);}catch(Exception e){error(e);}}
+    private void open(){
+        var fc=new FileChooser();fc.getExtensionFilters().addAll(new FileChooser.ExtensionFilter("All JyaPRaS scenarios (*.jyp, *.jye)","*.jyp","*.jye"),new FileChooser.ExtensionFilter("Abstract design (*.jyp)","*.jyp"),new FileChooser.ExtensionFilter("Electrical project (*.jye)","*.jye"),new FileChooser.ExtensionFilter("All files","*.*"));
+        var initial=Path.of(System.getProperty("jyapras.projectRoot"),"scenarios").toFile();if(initial.isDirectory())fc.setInitialDirectory(initial);
+        var f=fc.showOpenDialog(stage);if(f==null)return;
+        try{String name=f.getName().toLowerCase(Locale.ROOT);if(name.endsWith(".jye")){
+          var project=org.jyapras.sim.electrical.SwitchControl.open(f.toPath());if(!confirmDiscard()||!electrical.discard())return;
+          clearSelection();dirty=false;file=null;electrical.loadProject(project);syncedRevision=-1;syncedDesign=design;tabGuard=true;try{workspaces.getSelectionModel().select(cableTab);}finally{tabGuard=false;}
+        }else if(name.endsWith(".jyp")){
+          var d=Design.open(f.toPath());if(!confirmDiscard()||(workspaces.getSelectionModel().getSelectedItem()==cableTab&&!electrical.discard()))return;
+          design=d;file=f.toPath();dirty=false;clearSelection();refreshChoices();syncedDesign=null;tabGuard=true;try{if(workspaces.getSelectionModel().getSelectedItem()==cableTab)workspaces.getSelectionModel().select(graphTab);physicalHost.setCenter(null);graphHost.setCenter(null);var target=workspaces.getSelectionModel().getSelectedItem();(target==physicalTab?physicalHost:graphHost).setCenter(root);setMode(target==physicalTab);}finally{tabGuard=false;}render();message("Opened "+file);
+        }else throw new IllegalArgumentException("Choose a .jyp or .jye scenario");}catch(Exception e){error(e);}
+    }
     private void save(){try{if(file==null){var f=chooser().showSaveDialog(stage);if(f==null)return;file=f.toPath();}design.save(file);dirty=false;message("Saved "+file);}catch(Exception e){error(e);}}
     private void delete(){if(selectedLink!=null){String id=selectedLink;selectedLink=null;change(design.deleteLink(id));}else if(selectedDevice!=null){String id=selectedDevice;selectedDevice=null;connectFrom=null;change(design.deleteDevice(id));}}
     private void refreshChoices(){var s=source.getValue();var d=load.getValue();source.getItems().setAll(new TreeSet<>(design.sources().keySet()));load.getItems().setAll(design.graph().devices().values().stream().filter(v->v.kind()==Kind.LOAD).map(Device::id).toList());if(source.getItems().contains(s))source.setValue(s);else source.getSelectionModel().selectFirst();if(load.getItems().contains(d))load.setValue(d);else load.getSelectionModel().selectFirst();}

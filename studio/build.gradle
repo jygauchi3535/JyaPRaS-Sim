@@ -1,6 +1,6 @@
 plugins { id 'java' }
 group = 'org.jyapras'
-version = '0.0.6.3'
+version = '0.0.6.4'
 repositories { mavenCentral() }
 java { toolchain { languageVersion = JavaLanguageVersion.of(26) } }
 sourceSets.main.java.srcDir '../src/main/java'
