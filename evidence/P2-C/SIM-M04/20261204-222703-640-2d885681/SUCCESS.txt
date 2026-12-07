@@ -1,0 +1,1 @@
+PASS: core tests and Studio compilation; manual GUI acceptance still required; no E01-E09 or CE01-CE10 experiments executed
