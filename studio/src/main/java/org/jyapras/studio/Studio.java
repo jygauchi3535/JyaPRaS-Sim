@@ -70,7 +70,7 @@ public final class Studio extends Application {
     private final Group canvasGroup=new Group(canvas);
     public static void main(String[] args){launch(args);}
     @Override public void start(Stage window){
-        stage=window;stage.setTitle("JyaPRaS Studio v0.0.6.1 | Synchronized workspaces");
+        stage=window;stage.setTitle("JyaPRaS Studio v0.0.6.2 | Synchronized workspaces");
         var root=new BorderPane();root.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 13px; -fx-background-color: #eaf0f6;");
         var heading=new Label("JyaPRaS Studio  /  Programmable Energy Infrastructure");heading.setStyle("-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: white;");
         modeLabel.setStyle("-fx-text-fill:white;-fx-font-weight:bold;");var spacer=new Region();HBox.setHgrow(spacer,Priority.ALWAYS);var banner=new HBox(12,heading,spacer,modeLabel);banner.setPadding(new Insets(12));banner.setStyle("-fx-background-color: #17334b;");
@@ -101,7 +101,7 @@ public final class Studio extends Application {
             setMode(b==physicalTab);
         });
         physicalHost.setCenter(root);setMode(true);syncedDesign=design;
-        var title=new Label("JyaPRaS Studio | v0.0.6.1");title.setStyle("-fx-background-color:#17334b;-fx-text-fill:white;-fx-font-weight:bold;-fx-padding:8;");title.setMaxWidth(Double.MAX_VALUE);var shell=new VBox(title,workspaces);VBox.setVgrow(workspaces,Priority.ALWAYS);stage.setScene(new Scene(shell,1350,850));stage.setMinWidth(950);stage.setMinHeight(650);stage.setOnCloseRequest(e->{if(!confirmDiscard()||!electrical.discard())e.consume();});refreshChoices();render();for(var f:List.of(energy,power,slots,hours,k))f.textProperty().addListener((o,a,b)->invalidateRequest());source.valueProperty().addListener((o,a,b)->invalidateRequest());load.valueProperty().addListener((o,a,b)->invalidateRequest());stage.show();message("Ready. Workspace changes synchronize on tab transitions; electrical completion requires confirmation.");
+        var title=new Label("JyaPRaS Studio | v0.0.6.2");title.setStyle("-fx-background-color:#17334b;-fx-text-fill:white;-fx-font-weight:bold;-fx-padding:8;");title.setMaxWidth(Double.MAX_VALUE);var shell=new VBox(title,workspaces);VBox.setVgrow(workspaces,Priority.ALWAYS);stage.setScene(new Scene(shell,1350,850));stage.setMinWidth(950);stage.setMinHeight(650);stage.setOnCloseRequest(e->{if(!confirmDiscard()||!electrical.discard())e.consume();});refreshChoices();render();for(var f:List.of(energy,power,slots,hours,k))f.textProperty().addListener((o,a,b)->invalidateRequest());source.valueProperty().addListener((o,a,b)->invalidateRequest());load.valueProperty().addListener((o,a,b)->invalidateRequest());stage.show();message("Ready. Workspace changes synchronize on tab transitions; electrical completion requires confirmation.");
     }
     private void importElectricalGraph(Design d){
         if(!confirmDiscard())return;
@@ -112,7 +112,7 @@ public final class Studio extends Application {
     private static javafx.scene.chart.LineChart<Number,Number> makeMonitor(){var x=new javafx.scene.chart.NumberAxis();x.setLabel("Completed slot");var y=new javafx.scene.chart.NumberAxis();y.setLabel("Power (W)");var chart=new javafx.scene.chart.LineChart<Number,Number>(x,y);chart.setAnimated(false);chart.setCreateSymbols(true);chart.setPrefHeight(145);return chart;}
     private Menu menu(String name,MenuItem... items){var m=new Menu(name);m.getItems().addAll(items);return m;}
     private MenuItem item(String name,Runnable action){var m=new MenuItem(name);var graphic=DeviceIcons.tool(name);if(graphic!=null)m.setGraphic(graphic);m.setOnAction(e->{try{action.run();}catch(Exception ex){error(ex);}});return m;}
-    private Tab tab(String name,Node node){var t=new Tab(name,node);t.setClosable(false);return t;}
+    private Tab tab(String name,Node node){var t=new Tab(name,node);t.setClosable(false);t.setGraphic(DeviceIcons.tool(name));return t;}
     private void selectMode(){placement=null;template=null;connecting=false;connectFrom=null;message("Select or drag a device.");}
     private void connectMode(){placement=null;template=null;connecting=true;connectFrom=null;message("Select origin then destination; dedicated ports created automatically.");}
     private void validateDesign(){message("Valid infrastructure snapshot: "+design.graph().devices().size()+" devices; "+design.graph().ports().size()+" ports.");}
