@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # v0.0.3.5 - SIM-M02-TRIWORKSPACE
 
 Three persistent, nonclosing tabs in a single JavaFX Stage. Physical and Abstract Graph are two views of the same editable .jyp document. Cable-Aware maintains a separate .jye document. Graph playback pauses on entering Cable-Aware. Closing the main window checks both documents for unsaved topology changes. Each tab has contextual tools and menu commands; File actions operate on the active document. No separate electrical Stage is created.

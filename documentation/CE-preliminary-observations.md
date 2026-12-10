@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # P2-C — Preliminary workstation observations, 2026-12-07
 
 Screenshot-based data supplied by user; not raw trace export. Preserve provenance. Test A shared source 110.705 W supply, 110 W delivered, 0.705 W loss; Computer 80 W and Lighting 30 W granted via Solar_PV; EV 200 W rejected, cable current or receiver voltage limit. Earlier v0.0.4 separate-source example 110.529 W supply, 110 W delivered, 0.529 W loss. Different simulator versions, not controlled ablation. Difference 0.176 W (33.27%).

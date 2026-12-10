@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # JyaPRaS-Sim v0.1.0-RC1 — scientific correctness checkpoint
 
 Prerequisite: accepted v0.0.9.1 Git tag and clean software tree. Untracked scenarios and evidence are preserved. Use Install-ArtifactRelease.ps1 with the RC1 archive, then Test-ReleaseCandidate.ps1. This is a release candidate, not a frozen stable scientific release. JavaFX native access is retained. The Windows Java 26 / JavaFX / PowerShell regression is mandatory before acceptance.

@@ -71,7 +71,7 @@ public final class Studio extends Application {
     private final Group canvasGroup=new Group(canvas);
     public static void main(String[] args){launch(args);}
     @Override public void start(Stage window){
-        stage=window;stage.setTitle("JyaPRaS Studio v0.1.0 | Synchronized workspaces");
+        stage=window;stage.setTitle("JyaPRaS Studio v0.1.1 | Synchronized workspaces");
         root.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 13px; -fx-background-color: #eaf0f6;");
         var heading=new Label("JyaPRaS Studio  /  Programmable Energy Infrastructure");heading.setStyle("-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: white;");
         modeLabel.setStyle("-fx-text-fill:white;-fx-font-weight:bold;");var spacer=new Region();HBox.setHgrow(spacer,Priority.ALWAYS);var banner=new HBox(12,heading,spacer,modeLabel);banner.setPadding(new Insets(12));banner.setStyle("-fx-background-color: #17334b;");
@@ -102,7 +102,13 @@ public final class Studio extends Application {
             setMode(b==physicalTab);
         });
         physicalHost.setCenter(root);setMode(true);syncedDesign=design;
-        var title=new Label("JyaPRaS Studio | v0.1.0");title.setStyle("-fx-background-color:#17334b;-fx-text-fill:white;-fx-font-weight:bold;-fx-padding:8;");title.setMaxWidth(Double.MAX_VALUE);var shell=new VBox(title,workspaces);VBox.setVgrow(workspaces,Priority.ALWAYS);stage.setScene(new Scene(shell,1350,850));stage.setMinWidth(950);stage.setMinHeight(650);stage.setOnCloseRequest(e->{if(!confirmDiscard()||!electrical.discard())e.consume();});refreshChoices();render();for(var f:List.of(energy,power,slots,hours,k))f.textProperty().addListener((o,a,b)->invalidateRequest());source.valueProperty().addListener((o,a,b)->invalidateRequest());load.valueProperty().addListener((o,a,b)->invalidateRequest());stage.show();message("Ready. Workspace changes synchronize on tab transitions; electrical completion requires confirmation.");
+        var title=new Label("JyaPRaS Studio | v0.1.1");title.setStyle("-fx-background-color:#17334b;-fx-text-fill:white;-fx-font-weight:bold;-fx-padding:8;");title.setMaxWidth(Double.MAX_VALUE);var globalHelp=new MenuBar(menu("Help",item("About JyaPRaS",this::showDeveloperAbout)));var credit=new Label("Developed by Prof. Dr. Bishnu Prasad Gautam | Suwa University of Science, Nagano, Japan");credit.setStyle("-fx-padding:4 8;-fx-font-size:11px;-fx-text-fill:#17334b;");var shell=new VBox(title,globalHelp,workspaces,credit);VBox.setVgrow(workspaces,Priority.ALWAYS);stage.setScene(new Scene(shell,1350,850));stage.setMinWidth(950);stage.setMinHeight(650);stage.setOnCloseRequest(e->{if(!confirmDiscard()||!electrical.discard())e.consume();});refreshChoices();render();for(var f:List.of(energy,power,slots,hours,k))f.textProperty().addListener((o,a,b)->invalidateRequest());source.valueProperty().addListener((o,a,b)->invalidateRequest());load.valueProperty().addListener((o,a,b)->invalidateRequest());stage.show();message("Ready. Workspace changes synchronize on tab transitions; electrical completion requires confirmation.");
+    }
+    private void showDeveloperAbout(){
+        var a=new Alert(Alert.AlertType.INFORMATION);
+        a.initOwner(stage);a.setTitle("About JyaPRaS");a.setHeaderText("JyaPRaS Studio v0.1.1");
+        a.setContentText("Programmable Energy Routing and Switching\n\nDeveloped by Prof. Dr. Bishnu Prasad Gautam\nDepartment of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan\n\nJyaguchi Research Ecosystem\nhttps://github.com/jygauchi3535/JyaPRaS-Sim");
+        a.showAndWait();
     }
     private void importElectricalGraph(Design d){
         if(!confirmDiscard())return;

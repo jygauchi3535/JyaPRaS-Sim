@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # SIM-M01 candidate — v0.0.2
 
 Additive release against accepted SIM-M00 v0.0.1. Java 26 / Gradle 9.8.1 remain the workstation baseline. The original build version and bootstrap entry point are intentionally unchanged; the ZIP version is the candidate release identifier. No previous evidence or backup script is replaced.

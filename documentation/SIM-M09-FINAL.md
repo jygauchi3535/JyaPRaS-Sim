@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # v0.0.9.1 — final integration checkpoint (not software freeze)
 
 Install over accepted v0.0.9, including the JavaFX native access hotfix. Run Test-FinalSuite.ps1. This invokes the previous local regression suite and small development suites. Do not use development results as formal manuscript evidence.

@@ -64,6 +64,7 @@ def package(root,run,paper):
         source.relative_to(evidence.resolve())
         if not (source/'method.txt').is_file():raise ValueError('Invalid linked run')
         copy_run(source)
+    (dest/'DEVELOPER.txt').write_text('Developed by Prof. Dr. Bishnu Prasad Gautam\nDepartment of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan\nhttps://github.com/jygauchi3535/JyaPRaS-Sim\n',encoding='utf-8')
     manifest={p.relative_to(dest).as_posix():digest(p) for p in sorted(dest.rglob('*')) if p.is_file()};(dest/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8');z=out/(name+'.zip');
     with zipfile.ZipFile(z,'x',zipfile.ZIP_DEFLATED) as f:
         for p in sorted(dest.rglob('*')):

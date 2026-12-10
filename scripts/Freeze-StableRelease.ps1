@@ -1,3 +1,8 @@
+# JyaPRaS-Sim
+# Developed by Prof. Dr. Bishnu Prasad Gautam
+# Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan
+# Project: Jyaguchi Research Ecosystem
+# https://github.com/jygauchi3535/JyaPRaS-Sim
 param([switch]$ConfirmFreeze)
 . "$PSScriptRoot/StableCommon.ps1"
 if(!$ConfirmFreeze){throw 'Review documentation/STABLE-v0.1.0.md, then use -ConfirmFreeze'}

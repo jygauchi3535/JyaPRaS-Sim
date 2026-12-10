@@ -1,3 +1,8 @@
+# JyaPRaS-Sim
+# Developed by Prof. Dr. Bishnu Prasad Gautam
+# Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan
+# Project: Jyaguchi Research Ecosystem
+# https://github.com/jygauchi3535/JyaPRaS-Sim
 """Paired seed statistics, no failed-run imputation. Student-t intervals across independent seeds."""
 import csv,sys,platform
 from pathlib import Path

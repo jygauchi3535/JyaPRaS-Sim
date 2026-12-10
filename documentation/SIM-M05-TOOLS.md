@@ -1,2 +1,5 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # v0.0.6.1 Optimization tools
 All three workspace views provide a research toolbar. Greedy, MILP and Compare run the eight built-in fixtures, not the canvas. Randomized runs 30 deterministic layered DAG workloads (9, 13, 17 vertices; 4, 8, 12 requests; 10 seeds per size; K=1,2). GP solves a fixed-current conductor sizing GP analytically by Cauchy-Schwarz: A_e=B I_e / sum(L I). Uniform sizing is the baseline. No electrical-network optimization, voltage or ampacity validation, discrete AWG or hybrid solver is implied. Hybrid is disabled. CSV export copies the full summary; evidence includes raw traces, source hashes, solver log and environment. Use JYAPRAS_PYTHON to override Python executable. Stop Studio before installation/backup. Existing Test-Admission.ps1 must have quotation hotfix applied. Keep Studio open until completed. Random workloads are exploratory, not the complete manuscript suite. Runtime is solver-only where recorded. No live topology optimization yet.

@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # v0.0.7 — Advanced optimization (development candidate)
 
 Prerequisite: v0.0.6.4 accepted software baseline, including BUG-0064-01 root-field hotfix. This package contains the hotfix permanently. No formal manuscript experiments are required for development acceptance.

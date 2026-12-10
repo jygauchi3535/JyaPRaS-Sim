@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # SIM-M02 / v0.0.3 — Studio first editor
 
 Windows x64, Java 26, Gradle 9.8.1. JavaFX 26.0.2 modules resolved from Maven Central by the separate `studio` Gradle project. The existing root build, Java sources, and scripts are not overwritten. The first build requires network access or cached modules. Launch via `scripts/Start-Studio.ps1`; root `gradle run` remains the bootstrap intentionally.

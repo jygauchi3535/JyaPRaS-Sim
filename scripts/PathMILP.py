@@ -1,3 +1,8 @@
+# JyaPRaS-Sim
+# Developed by Prof. Dr. Bishnu Prasad Gautam
+# Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan
+# Project: Jyaguchi Research Ecosystem
+# https://github.com/jygauchi3535/JyaPRaS-Sim
 """Sparse binary candidate-path allocation. Exact only for the conservative
 linear model and generated paths, not nonlinear loss optimality."""
 import csv, json, sys, time, platform

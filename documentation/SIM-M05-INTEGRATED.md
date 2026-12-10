@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # SIM-M05-INTEGRATED — v0.0.6.4 development candidate
 
 Purpose: complete infrastructure integration while formal manuscript campaigns remain deferred until the stable scientific release. Previous research evidence is unchanged.

@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # v0.0.5 — SIM-M04 operational control preview
 
 Cable-Aware > Simulation tools > Appliance control opens the Appliances monitor tab. Check appliances, set demand and click Apply, then Start Power System. While ON, changing a checkbox or applying demand recomputes the complete plan in device insertion order. Stop clears active readings and animation, retaining session demand selections. Administrative device state is independent. Network edits, synchronization, or changes to the single-request controls stop the operating plan; restart explicitly. Profiles are session-only, cleared on new/open/synchronization. No elapsed clock, no physical actuation, no persistent electrical reservation horizon.

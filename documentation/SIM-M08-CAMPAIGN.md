@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # SIM-M08 — v0.0.8 research campaign engine
 
 Development candidate. Do not treat smoke results as manuscript results before the software freeze. Existing JYE formats and optimization tools are unchanged. Research tools are in Cable-Aware Infrastructure. Batch campaign generates independent snapshots and does not modify the canvas. Sensitivity and Ablation shortcuts retain existing snapshot tools.

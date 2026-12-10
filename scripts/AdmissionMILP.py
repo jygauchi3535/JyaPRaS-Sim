@@ -1,3 +1,8 @@
+# JyaPRaS-Sim
+# Developed by Prof. Dr. Bishnu Prasad Gautam
+# Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan
+# Project: Jyaguchi Research Ecosystem
+# https://github.com/jygauchi3535/JyaPRaS-Sim
 """Offline exact candidate-path MILP and independent trace checks (fixed efficiency)."""
 import csv, sys, math, time, json, platform
 from pathlib import Path

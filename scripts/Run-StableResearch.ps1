@@ -1,3 +1,8 @@
+# JyaPRaS-Sim
+# Developed by Prof. Dr. Bishnu Prasad Gautam
+# Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan
+# Project: Jyaguchi Research Ecosystem
+# https://github.com/jygauchi3535/JyaPRaS-Sim
 param([Parameter(Mandatory=$true)][ValidateSet('P1-C','P2-C','ResidentialBatch','CampusBatch')][string]$Campaign)
 . "$PSScriptRoot/StableCommon.ps1"
 Push-Location $ProjectRoot

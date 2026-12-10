@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # SIM-M00 acceptance
 - Package SHA-256 manifest verified before installation.
 - Existing destination files never overwritten by bootstrap.

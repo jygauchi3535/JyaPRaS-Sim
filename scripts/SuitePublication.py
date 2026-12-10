@@ -42,6 +42,7 @@ def package(root, run, paper):
     import io
     f=io.StringIO(newline='');w=csv.writer(f);w.writerow(['artifact','source','source_sha256']);w.writerows(index);content['evidence-index.csv']=f.getvalue().encode()
     content['README.md']=(f'# {paper} — {tag}\nSource: {rel.as_posix()}\nDeterministic suite preview; not scientific acceptance. No confidence intervals are inferred. Compare losses only at comparable delivery. Source traces and all known limitations are retained. P1-C E07 is local only and E08 provenance is pending.\n').encode()
+    content['DEVELOPER.txt']='Developed by Prof. Dr. Bishnu Prasad Gautam\nDepartment of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan\nhttps://github.com/jygauchi3535/JyaPRaS-Sim\n'.encode('utf-8')
     content['manifest.json']=json.dumps({k:hashlib.sha256(v).hexdigest() for k,v in sorted(content.items())},indent=2).encode()
     out=root/'temp/manuscript-packages';out.mkdir(parents=True,exist_ok=True);z=out/f'JyaPRaS-{paper}-{tag}-suite-{datetime.now(timezone.utc):%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:8]}.zip'
     with zipfile.ZipFile(z,'x',zipfile.ZIP_DEFLATED) as f:

@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # JyaPRaS-Sim v0.1.0 — scientific release
 
 This is a simulation release, not a physical deployment or a complete distributed protocol. The Studio Gradle version is authoritative; the root bootstrap Gradle version may remain historical. Internal SIM-RC1 evidence directory identifiers remain unchanged for exporter compatibility. No numerical model or solver algorithm is changed in this upgrade.

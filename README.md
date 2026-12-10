@@ -1,3 +1,14 @@
+# JyaPRaS-Sim — Programmable Energy Routing and Switching
+
+Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan
+
+Research platform for energy infrastructure design, simulation, optimization and reproducible experimentation.
+
+Scientific baseline: v0.1.0 (frozen). Attribution update: v0.1.1 (development).
+
+## Original project notes
+
 # JyaPRaS-Sim — SIM-M00 bootstrap v0.0.1
 Independent simulator under JyaENe research, aligned with P1-C v0.3. This is a scaffold, not a simulator implementation.
 

@@ -1,3 +1,6 @@
+<!-- Developed by Prof. Dr. Bishnu Prasad Gautam
+Department of Applied Information Engineering, Faculty of Engineering, Suwa University of Science, Nagano, Japan -->
+
 # v0.0.9 — Research dashboard and publication management
 Development candidate; do not begin formal experiments until the v0.1.0 freeze.
 
