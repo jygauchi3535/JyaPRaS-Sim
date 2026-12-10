@@ -4,7 +4,7 @@ Push-Location $ProjectRoot
 try {
  $category='Development'
  if($Research){$category='Research'}
- $dir=Join-Path $ProjectRoot ("evidence/$category/SIM-M09-FINAL-SUITE/$Manuscript/"+(New-RunId))
+ $dir=Join-Path $ProjectRoot ("evidence/$category/SIM-RC1-SUITE/$Manuscript/"+(New-RunId))
  New-Item -ItemType Directory -Force -Path $dir | Out-Null
  Start-Transcript -LiteralPath (Join-Path $dir 'test.log') | Out-Null
  try {
@@ -23,13 +23,15 @@ try {
    if($LASTEXITCODE -ne 0){throw 'PFP audit failed'}
    & java -cp $classes org.jyapras.sim.topology.FinalLedgerCheck (Join-Path $dir 'ledger')
    if($LASTEXITCODE -ne 0){throw 'Ledger checks failed'}
-   'PARTIAL: E07 absent; E01-E04 coverage is fixture-based; E08 provenance pending; not a completed manuscript suite.' | Set-Content -LiteralPath (Join-Path $dir 'PARTIAL.txt')
+   & java -cp $classes org.jyapras.sim.topology.ReleaseCandidateCheck (Join-Path $dir 'rc1')
+   if($LASTEXITCODE -ne 0){throw 'RC1 transaction/oracle checks failed'}
+   'PARTIAL: E07 in-process only; E01-E04 coverage fixture-based; E08 provenance pending; no distributed protocol validation.'  | Set-Content -LiteralPath (Join-Path $dir 'PARTIAL.txt')
   } else {
    if(!$Scenario){if($Research){throw 'Research requires an explicit saved JYE v3 scenario'};$Scenario=Join-Path $PSScriptRoot 'fixtures/FinalResidential.jye'}
    $Scenario=(Resolve-Path -LiteralPath $Scenario).Path
    & java -cp $classes org.jyapras.sim.electrical.FinalElectricalSuite $ProjectRoot $Scenario $dir $Cable $Solar $Router $Grid
    if($LASTEXITCODE -ne 0){throw 'Electrical suite failed'}
-   'PASS: eight categories executed; linked raw traces in evidence/Optimization; shared independent replay, exclusive legacy checks only.' | Set-Content -LiteralPath (Join-Path $dir 'SUCCESS.txt')
+   'PASS: eight categories executed; linked raw traces in evidence/Optimization; independent shared and exclusive granted-trace verification.' | Set-Content -LiteralPath (Join-Path $dir 'SUCCESS.txt')
   }
  } catch {$_ | Out-String | Set-Content -LiteralPath (Join-Path $dir 'FAILURE.txt');throw}
  finally {Stop-Transcript | Out-Null;Write-Host "Suite evidence: $dir"}
