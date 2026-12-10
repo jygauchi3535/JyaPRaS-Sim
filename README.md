@@ -15,7 +15,6 @@ Faculty of Engineering
 Suwa University of Science  
 Nagano, Japan
 
-Email: gautam_bishnu@rs.sus.ac.jp
 
 ## Project Overview
 
